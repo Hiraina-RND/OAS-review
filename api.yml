@@ -4,6 +4,27 @@ info:
 servers:
   - url: http://localhost:8080
 paths:
+  /ingredients:
+    get:
+      description: get all ingredients from the database.
+      responses:
+        '200':
+          description: list of ingredients.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    category:
+                      type: string
+                    price:
+                      type: number
   /ingredients/{id}:
     get:
       description: get information about the ingredient by his id in the database.
@@ -77,6 +98,81 @@ paths:
                     format: date-time
         '404':
           description: the specified ingredient was not found.
+          content:
+            text/plain:
+              schema:
+                type: string
+  /dishes:
+    get:
+      description: get all dishes with their ingredients.
+      responses:
+        '200':
+          description: list of dishes.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    price:
+                      type: number
+                    dishType:
+                      type: string
+                    ingredients:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          name:
+                            type: string
+                          category:
+                            type: string
+                          price:
+                            type: number
+
+  /dishes/{id}/ingredients:
+    put:
+      description: update ingredients of a dish.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  ingredient:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                  quantity_required:
+                    type: number
+                  unit:
+                    type: string
+      responses:
+        '200':
+          description: dish updated successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: dish not found.
           content:
             text/plain:
               schema:
