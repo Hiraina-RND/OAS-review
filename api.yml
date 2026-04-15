@@ -1,0 +1,83 @@
+openapi: 3.0.0
+info:
+  title: Api specifications for TD5
+servers:
+  - url: http://localhost:8080
+paths:
+  /ingredients/{id}:
+    get:
+      description: get information about the ingredient by his id in the database.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: return information about the ingredient.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  category:
+                    type: string
+                  price:
+                    type: number
+        '404':
+          description: not found.
+          content:
+            text/plain:
+              schema:
+                type: string
+  /ingredients/{id}/stock:
+    get:
+      description: get the stock quantity of the specified ingredient at a given time.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: identifier of the ingredient.
+        - name: at
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+          description: the date and time at which to check the stock level.
+        - name: unit
+          in: query
+          required: false
+          schema:
+            type: string
+          description: the unit in which the stock quantity should be returned.
+      responses:
+        '200':
+          description: successfully retrieved the ingredient stock quantity.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ingredientId:
+                    type: integer
+                  quantity:
+                    type: number
+                  unit:
+                    type: string
+                  at:
+                    type: string
+                    format: date-time
+        '404':
+          description: the specified ingredient was not found.
+          content:
+            text/plain:
+              schema:
+                type: string
